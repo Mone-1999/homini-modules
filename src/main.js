@@ -1,0 +1,186 @@
+import { assemblyButton, assemblyDialog, bindAssemblyVideo } from "./assembly-video.js";
+import { contactEmail } from "./config.js";
+import { bindValidation } from "./validation.js";
+
+document.querySelector("[data-assembly-button]").innerHTML = assemblyButton;
+document.querySelector("[data-assembly-dialog]").innerHTML = assemblyDialog;
+bindAssemblyVideo();
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const wordmark = document.querySelector(".hero-wordmark");
+let scrollFrame;
+
+function updateWordmark() {
+  const offset = Math.min(290, Math.max(0, window.scrollY)) * -1.08;
+  wordmark.style.setProperty("--wordmark-offset", reduceMotion.matches ? "0px" : `${offset}px`);
+  scrollFrame = undefined;
+}
+
+window.addEventListener("scroll", () => {
+  scrollFrame ??= requestAnimationFrame(updateWordmark);
+}, { passive: true });
+reduceMotion.addEventListener("change", updateWordmark);
+updateWordmark();
+
+const menuTrigger = document.querySelector(".menu-button");
+const menu = document.querySelector("#mobile-menu");
+const desktop = matchMedia("(min-width: 861px)");
+let menuTimer;
+let pendingHash;
+
+function finishMenuClose() {
+  clearTimeout(menuTimer);
+  menu.close();
+  menu.classList.remove("is-closing");
+}
+
+function closeMenu(hash) {
+  if (menu.classList.contains("is-closing")) return;
+  pendingHash = hash;
+  if (reduceMotion.matches || desktop.matches) {
+    finishMenuClose();
+  } else {
+    menu.classList.add("is-closing");
+    menuTimer = setTimeout(finishMenuClose, 240);
+  }
+}
+
+menuTrigger.setAttribute("aria-expanded", "false");
+menuTrigger.addEventListener("click", () => {
+  pendingHash = undefined;
+  menu.showModal();
+  menuTrigger.setAttribute("aria-expanded", "true");
+  menu.querySelector(".close-menu").focus();
+});
+menu.querySelector(".close-menu").addEventListener("click", () => closeMenu());
+menu.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeMenu();
+});
+menu.addEventListener("animationend", (event) => {
+  if (event.target === menu && event.animationName === "drawer-out") finishMenuClose();
+});
+menu.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href^='#']");
+  if (link) {
+    event.preventDefault();
+    closeMenu(link.hash);
+  } else if (event.target === menu) {
+    const rectangle = menu.getBoundingClientRect();
+    if (event.clientX > rectangle.right) closeMenu();
+  }
+});
+menu.addEventListener("close", () => {
+  menuTrigger.setAttribute("aria-expanded", "false");
+  if (pendingHash) {
+    const target = document.querySelector(pendingHash);
+    if (location.hash === pendingHash) target?.scrollIntoView();
+    else location.hash = pendingHash;
+    if (target && target !== document.documentElement) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+  } else if (!desktop.matches) {
+    menuTrigger.focus({ preventScroll: true });
+  }
+});
+desktop.addEventListener("change", () => {
+  if (desktop.matches && menu.open) finishMenuClose();
+});
+
+function openLinkedDetails() {
+  const id = location.hash.slice(1);
+  const target = document.getElementById(id);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener("hashchange", openLinkedDetails);
+openLinkedDetails();
+
+const track = document.querySelector(".material-track");
+const cards = [...track.children];
+const prev = document.querySelector("[data-material-prev]");
+const next = document.querySelector("[data-material-next]");
+
+function updateMaterialControls() {
+  prev.disabled = track.scrollLeft < 2;
+  next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+}
+
+function goToMaterial(index) {
+  const offset = cards[index].offsetLeft - cards[0].offsetLeft;
+  track.scrollTo({ left: offset, behavior: reduceMotion.matches ? "instant" : "smooth" });
+}
+
+track.addEventListener("scroll", updateMaterialControls, { passive: true });
+window.addEventListener("resize", updateMaterialControls, { passive: true });
+prev.addEventListener("click", () => goToMaterial(0));
+next.addEventListener("click", () => goToMaterial(cards.length - 1));
+document.querySelectorAll("[data-material]").forEach((link) => {
+  link.addEventListener("click", () => goToMaterial(Number(link.dataset.material)));
+});
+updateMaterialControls();
+
+const form = document.querySelector("#quote-form");
+const model = form.elements.model;
+const validation = bindValidation(form);
+const status = form.querySelector(".form-status");
+const draftActions = form.querySelector(".draft-actions");
+const draftLink = form.querySelector("[data-draft-link]");
+let draft;
+
+document.querySelectorAll("[data-model]").forEach((link) => {
+  link.addEventListener("click", () => {
+    model.value = link.dataset.model;
+    model.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+});
+document.querySelectorAll("[data-contact-email]").forEach((link) => {
+  link.href = `mailto:${contactEmail}`;
+  if (!link.textContent.trim()) link.textContent = contactEmail;
+});
+
+function resetDraft() {
+  draft = undefined;
+  draftActions.hidden = true;
+  status.textContent = "";
+}
+
+form.addEventListener("input", resetDraft);
+form.addEventListener("change", resetDraft);
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!validation.validateAll()) return;
+
+  const values = new FormData(form);
+  const field = (name) => String(values.get(name) ?? "").trim();
+  const subject = "HÖMINI · расчёт комплекта";
+  draft = [
+    "Здравствуйте! Прошу рассчитать комплект HÖMINI и доставку.",
+    "",
+    `Имя: ${field("name")}`,
+    `Электронная почта: ${field("email")}`,
+    `Модель: ${model.selectedOptions[0].textContent}`,
+    `Регион: ${field("region")}`,
+    `Цвет: ${field("color") || "уточнить"}`,
+  ].join("\r\n");
+  draftLink.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft)}`;
+  draftActions.hidden = false;
+  status.textContent = "Черновик готов. Если почтовое приложение не открылось, скопируйте заявку и отправьте её по адресу " + contactEmail + ".";
+  draftLink.click();
+});
+form.querySelector("[data-copy-draft]").addEventListener("click", async () => {
+  if (!draft) return;
+  try {
+    await navigator.clipboard.writeText(draft);
+    status.textContent = "Заявка скопирована. Отправьте её по адресу " + contactEmail + ".";
+  } catch {
+    const selected = document.createElement("textarea");
+    selected.value = draft;
+    selected.readOnly = true;
+    selected.setAttribute("aria-label", "Текст заявки для копирования");
+    status.replaceChildren(selected);
+    selected.focus();
+    selected.select();
+  }
+});
+
