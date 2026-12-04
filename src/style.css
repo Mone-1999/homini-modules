@@ -177,7 +177,19 @@ summary::marker { color: #595955; }
 .option-image figcaption p { display: flex; align-items: center; gap: 18px; }
 .option-image strong { font-size: 40px; line-height: 1; }
 
-.materials { background: var(--dark); color: var(--paper); padding-block: var(--section); }
+.materials { background: var(--dark); color: var(--paper); }
+.material-stage { padding-block: var(--section); }
+.materials.is-scroll-linked::after { content: ""; display: block; height: var(--material-run); }
+.materials.is-scroll-linked .material-stage {
+  position: sticky;
+  top: var(--material-pin-top, var(--header));
+  display: grid;
+  align-content: center;
+  min-height: calc(100dvh - var(--header));
+  padding-block: clamp(20px, 4svh, 52px);
+}
+.materials.is-scroll-linked .material-track { overflow-x: hidden; scroll-snap-type: none; }
+.materials.is-scroll-linked .carousel-buttons { margin-block: clamp(14px, 3svh, 32px) clamp(18px, 4svh, 44px); }
 .material-heading .label { border-color: #ffffff3d; color: #ccc; }
 .carousel-buttons { display: flex; gap: 8px; margin: 32px 0 44px; }
 .carousel-buttons button { width: 67px; min-height: 44px; display: grid; place-items: center; color: white; background: #303030; border: none; border-radius: 99px; transition: background-color 180ms ease; }

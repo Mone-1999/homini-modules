@@ -15,6 +15,12 @@ if ("IntersectionObserver" in window && "animate" in Element.prototype) {
       observer.unobserve(target);
       if (reduceMotion.matches) continue;
 
+      if (target.id === "materials-title") {
+        target.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+        continue;
+      }
+
+
       target.animate(
         [{ opacity: 0.15, transform: "translateY(18px)", filter: "blur(4px)" }, { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" }],
         { duration: 640, easing: "cubic-bezier(.22, 1, .36, 1)" },
@@ -124,22 +130,64 @@ function openLinkedDetails() {
 window.addEventListener("hashchange", openLinkedDetails);
 openLinkedDetails();
 
-const track = document.querySelector(".material-track");
+const materials = document.querySelector("#materials");
+const materialStage = materials.querySelector(".material-stage");
+const materialHeader = document.querySelector(".site-header");
+const track = materials.querySelector(".material-track");
 const cards = [...track.children];
-const prev = document.querySelector("[data-material-prev]");
-const next = document.querySelector("[data-material-next]");
+const prev = materials.querySelector("[data-material-prev]");
+const next = materials.querySelector("[data-material-next]");
+let materialRun = 0;
+let materialPinTop = 0;
+let materialFrame;
+
+function materialOverflow() {
+  return track.scrollWidth - track.clientWidth;
+}
 
 function updateMaterialControls() {
   prev.disabled = track.scrollLeft < 2;
-  next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+  next.disabled = track.scrollLeft >= materialOverflow() - 2;
+}
+
+function materialStart() {
+  return window.scrollY + materials.getBoundingClientRect().top - materialPinTop;
+}
+
+function syncMaterialTrack() {
+  materialFrame = undefined;
+  if (!materialRun) return;
+
+  const progress = Math.max(0, Math.min(1, (window.scrollY - materialStart()) / materialRun));
+  track.scrollLeft = progress * materialOverflow();
+}
+
+function measureMaterialRun() {
+  const availableHeight = window.innerHeight - materialHeader.offsetHeight;
+  const overflow = materialOverflow();
+  const linked = !reduceMotion.matches && overflow > 2 && track.offsetHeight <= availableHeight;
+  materialRun = linked ? Math.ceil(overflow * 0.85) : 0;
+  materials.classList.toggle("is-scroll-linked", linked);
+  materials.style.setProperty("--material-run", `${materialRun}px`);
+  if (linked) {
+    materialPinTop = Math.min(materialHeader.offsetHeight, window.innerHeight - materialStage.offsetHeight);
+    materials.style.setProperty("--material-pin-top", `${materialPinTop}px`);
+    syncMaterialTrack();
+  }
+  updateMaterialControls();
 }
 
 function materialOffset(card) {
-  return Math.min(card.offsetLeft - cards[0].offsetLeft, track.scrollWidth - track.clientWidth);
+  return Math.min(card.offsetLeft - cards[0].offsetLeft, materialOverflow());
 }
 
 function goToMaterial(card) {
-  track.scrollTo({ left: materialOffset(card), behavior: reduceMotion.matches ? "instant" : "smooth" });
+  const left = materialOffset(card);
+  if (materialRun) {
+    window.scrollTo({ top: materialStart() + left * materialRun / materialOverflow(), behavior: "smooth" });
+  } else {
+    track.scrollTo({ left, behavior: reduceMotion.matches ? "instant" : "smooth" });
+  }
 }
 
 function stepMaterial(direction) {
@@ -149,13 +197,33 @@ function stepMaterial(direction) {
 }
 
 track.addEventListener("scroll", updateMaterialControls, { passive: true });
-window.addEventListener("resize", updateMaterialControls, { passive: true });
+window.addEventListener("scroll", () => {
+  if (materialRun && materialFrame === undefined) materialFrame = requestAnimationFrame(syncMaterialTrack);
+}, { passive: true });
+window.addEventListener("resize", measureMaterialRun, { passive: true });
+reduceMotion.addEventListener("change", measureMaterialRun);
+if ("ResizeObserver" in window) {
+  const materialSize = new ResizeObserver(measureMaterialRun);
+  materialSize.observe(materialStage);
+  materialSize.observe(track);
+}
 prev.addEventListener("click", () => stepMaterial(-1));
 next.addEventListener("click", () => stepMaterial(1));
-document.querySelectorAll("[data-material]").forEach((link) => {
-  link.addEventListener("click", () => goToMaterial(cards[Number(link.dataset.material)]));
+track.addEventListener("keydown", (event) => {
+  if (!materialRun || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  stepMaterial(event.key === "ArrowRight" ? 1 : -1);
 });
-updateMaterialControls();
+document.querySelectorAll("[data-material]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (materialRun) {
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    }
+    goToMaterial(cards[Number(link.dataset.material)]);
+  });
+});
+measureMaterialRun();
 
 const form = document.querySelector("#quote-form");
 const model = form.elements.model;
