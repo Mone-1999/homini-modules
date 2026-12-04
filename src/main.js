@@ -60,23 +60,28 @@ const menuTrigger = document.querySelector(".menu-button");
 const menu = document.querySelector("#mobile-menu");
 const desktop = matchMedia("(min-width: 861px)");
 let menuTimer;
+let openingFrame;
 let pendingHash;
+let menuClosing = false;
 
 function finishMenuClose() {
   clearTimeout(menuTimer);
+  cancelAnimationFrame(openingFrame);
+  menu.classList.remove("is-entered");
+  menuClosing = false;
   menu.close();
-  menu.classList.remove("is-closing");
 }
 
 function closeMenu(hash) {
-  if (menu.classList.contains("is-closing")) return;
+  if (!menu.open || menuClosing) return;
   pendingHash = hash;
-  if (reduceMotion.matches || desktop.matches) {
+  if (reduceMotion.matches || desktop.matches || !menu.classList.contains("is-entered")) {
     finishMenuClose();
-  } else {
-    menu.classList.add("is-closing");
-    menuTimer = setTimeout(finishMenuClose, 240);
+    return;
   }
+  menuClosing = true;
+  menu.classList.remove("is-entered");
+  menuTimer = setTimeout(finishMenuClose, 280);
 }
 
 menuTrigger.setAttribute("aria-expanded", "false");
@@ -84,25 +89,27 @@ menuTrigger.addEventListener("click", () => {
   pendingHash = undefined;
   menu.showModal();
   menuTrigger.setAttribute("aria-expanded", "true");
-  menu.querySelector(".close-menu").focus();
+  if (reduceMotion.matches) {
+    menu.classList.add("is-entered");
+    return;
+  }
+  // Resolve the closed position before transitioning into the open position.
+  menu.getBoundingClientRect();
+  openingFrame = requestAnimationFrame(() => menu.classList.add("is-entered"));
 });
 menu.querySelector(".close-menu").addEventListener("click", () => closeMenu());
 menu.addEventListener("cancel", (event) => {
   event.preventDefault();
   closeMenu();
 });
-menu.addEventListener("animationend", (event) => {
-  if (event.target === menu && event.animationName === "drawer-out") finishMenuClose();
+menu.addEventListener("transitionend", (event) => {
+  if (menuClosing && event.target === menu && event.propertyName === "clip-path") finishMenuClose();
 });
 menu.addEventListener("click", (event) => {
   const link = event.target.closest("a[href^='#']");
-  if (link) {
-    event.preventDefault();
-    closeMenu(link.hash);
-  } else if (event.target === menu) {
-    const rectangle = menu.getBoundingClientRect();
-    if (event.clientX > rectangle.right) closeMenu();
-  }
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  closeMenu(link.hash);
 });
 menu.addEventListener("close", () => {
   menuTrigger.setAttribute("aria-expanded", "false");
