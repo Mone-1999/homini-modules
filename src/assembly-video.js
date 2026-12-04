@@ -1,5 +1,5 @@
-const videoPath = "./public/homini/assembly-homini.mp4";
-const posterPath = "./public/homini/assembly-homini-cover.jpg";
+const videoPath = "./public/homini/assembly-homini-angle.mp4";
+const posterPath = "./public/homini/assembly-homini-angle-cover.jpg";
 
 export const assemblyButton = `
   <button class="assembly-trigger" id="assembly-video-open" type="button"
