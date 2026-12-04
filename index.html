@@ -9,7 +9,7 @@
   <meta property="og:description" content="Четыре модели на одном каркасе. Комплект для самостоятельной сборки с доставкой по России.">
   <meta property="og:type" content="website">
   <link rel="icon" href="./public/homini/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./src/style.css?v=9">
+  <link rel="stylesheet" href="./src/style.css?v=11">
   <link rel="stylesheet" href="./src/assembly-video.css">
   <title>HÖMINI — соберите свой мини дом</title>
   <script type="module" src="./src/main.js?v=10"></script>
@@ -116,19 +116,19 @@
           <div class="product-actions"><strong>от 40&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="base">Запросить расчёт</a></div>
         </article>
         <article class="product" id="gazebo">
-          <img src="./public/homini/gazebo.webp" alt="Беседка с реечными стенками" width="1080" height="810" loading="lazy">
+          <img src="./public/homini/gazebo-level.webp" alt="Беседка с реечными стенками" width="1080" height="810" loading="lazy">
           <h3>Беседка</h3><p>Две боковины с обшивкой из реек, пол и крыша.</p>
-          <div class="product-actions"><strong>от 40&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="gazebo">Запросить расчёт</a></div>
+          <div class="product-actions"><strong>от 70&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="gazebo">Запросить расчёт</a></div>
         </article>
         <article class="product" id="grill">
-          <img src="./public/homini/grill.webp" alt="Гриль-зона с глухой обшивкой и открытым фасадом" width="1080" height="810" loading="lazy">
+          <img src="./public/homini/grill-light.webp" alt="Гриль-зона с глухой обшивкой и открытым фасадом" width="1080" height="810" loading="lazy">
           <h3>Гриль</h3><p>Три стены из вагонки, пол и крыша. Фасад открыт.</p>
-          <div class="product-actions"><strong>от 40&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="grill">Запросить расчёт</a></div>
+          <div class="product-actions"><strong>от 70&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="grill">Запросить расчёт</a></div>
         </article>
         <article class="product" id="swing">
           <img src="./public/homini/swing.webp" alt="Модуль с крышей и подвесными качелями" width="1080" height="810" loading="lazy">
           <h3>Качели</h3><p>Базовый каркас с крышей и открытыми сторонами.</p>
-          <div class="product-actions"><strong>от 40&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="swing">Запросить расчёт</a></div>
+          <div class="product-actions"><strong>от 70&nbsp;000&nbsp;₽</strong><a class="button button-dark" href="#contact" data-model="swing">Запросить расчёт</a></div>
         </article>
       </div>
       <p class="catalog-note">Для качелей сиденье и подвес уточним при расчёте.</p>
@@ -217,7 +217,110 @@
           <label class="field">Имя<input name="name" autocomplete="given-name" placeholder="Ваше имя" maxlength="100" required></label>
           <label class="field">Электронная почта<input type="email" name="email" autocomplete="email" placeholder="name@example.ru" maxlength="150" required></label>
           <label class="field form-wide">Модель<select name="model" required><option value="">Выберите модель</option><option value="base">Базовая конструкция</option><option value="gazebo">Беседка</option><option value="grill">Гриль</option><option value="swing">Качели</option></select></label>
-          <label class="field">Регион России<input name="region" autocomplete="address-level1" placeholder="Например, Карелия" maxlength="140" required></label>
+          <label class="field">Регион России
+            <select name="region" autocomplete="address-level1" required>
+              <option value="">Выберите регион</option>
+              <optgroup label="Города федерального значения">
+                <option>Москва</option>
+                <option>Санкт-Петербург</option>
+                <option>Севастополь</option>
+              </optgroup>
+              <optgroup label="Области">
+                <option>Амурская область</option>
+                <option>Архангельская область</option>
+                <option>Астраханская область</option>
+                <option>Белгородская область</option>
+                <option>Брянская область</option>
+                <option>Владимирская область</option>
+                <option>Волгоградская область</option>
+                <option>Вологодская область</option>
+                <option>Воронежская область</option>
+                <option>Запорожская область</option>
+                <option>Ивановская область</option>
+                <option>Иркутская область</option>
+                <option>Калининградская область</option>
+                <option>Калужская область</option>
+                <option>Кемеровская область — Кузбасс</option>
+                <option>Кировская область</option>
+                <option>Костромская область</option>
+                <option>Курганская область</option>
+                <option>Курская область</option>
+                <option>Ленинградская область</option>
+                <option>Липецкая область</option>
+                <option>Магаданская область</option>
+                <option>Московская область</option>
+                <option>Мурманская область</option>
+                <option>Нижегородская область</option>
+                <option>Новгородская область</option>
+                <option>Новосибирская область</option>
+                <option>Омская область</option>
+                <option>Оренбургская область</option>
+                <option>Орловская область</option>
+                <option>Пензенская область</option>
+                <option>Псковская область</option>
+                <option>Ростовская область</option>
+                <option>Рязанская область</option>
+                <option>Самарская область</option>
+                <option>Саратовская область</option>
+                <option>Сахалинская область</option>
+                <option>Свердловская область</option>
+                <option>Смоленская область</option>
+                <option>Тамбовская область</option>
+                <option>Тверская область</option>
+                <option>Томская область</option>
+                <option>Тульская область</option>
+                <option>Тюменская область</option>
+                <option>Ульяновская область</option>
+                <option>Херсонская область</option>
+                <option>Челябинская область</option>
+                <option>Ярославская область</option>
+              </optgroup>
+              <optgroup label="Края">
+                <option>Алтайский край</option>
+                <option>Забайкальский край</option>
+                <option>Камчатский край</option>
+                <option>Краснодарский край</option>
+                <option>Красноярский край</option>
+                <option>Пермский край</option>
+                <option>Приморский край</option>
+                <option>Ставропольский край</option>
+                <option>Хабаровский край</option>
+              </optgroup>
+              <optgroup label="Республики">
+                <option>Республика Адыгея</option>
+                <option>Республика Алтай</option>
+                <option>Республика Башкортостан</option>
+                <option>Республика Бурятия</option>
+                <option>Республика Дагестан</option>
+                <option>Донецкая Народная Республика</option>
+                <option>Республика Ингушетия</option>
+                <option>Кабардино-Балкарская Республика</option>
+                <option>Республика Калмыкия</option>
+                <option>Карачаево-Черкесская Республика</option>
+                <option>Республика Карелия</option>
+                <option>Республика Коми</option>
+                <option>Республика Крым</option>
+                <option>Луганская Народная Республика</option>
+                <option>Республика Марий Эл</option>
+                <option>Республика Мордовия</option>
+                <option>Республика Саха (Якутия)</option>
+                <option>Республика Северная Осетия — Алания</option>
+                <option>Республика Татарстан</option>
+                <option>Республика Тыва</option>
+                <option>Удмуртская Республика</option>
+                <option>Республика Хакасия</option>
+                <option>Чеченская Республика</option>
+                <option>Чувашская Республика</option>
+              </optgroup>
+              <optgroup label="Автономные округа и область">
+                <option>Еврейская автономная область</option>
+                <option>Ненецкий автономный округ</option>
+                <option>Ханты-Мансийский автономный округ — Югра</option>
+                <option>Чукотский автономный округ</option>
+                <option>Ямало-Ненецкий автономный округ</option>
+              </optgroup>
+            </select>
+          </label>
           <label class="field">Цвет · необязательно<input name="color" placeholder="Код RAL или оттенок" maxlength="100"></label>
           <div class="check-field form-wide"><label><input type="checkbox" name="consent" required> Согласен на обработку данных для ответа на заявку</label></div>
           <div class="form-wide">
