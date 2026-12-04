@@ -82,7 +82,7 @@ img { display: block; max-width: 100%; }
 .hero-picture img { object-fit: cover; object-position: center 78%; }
 .hero::after { content: ""; z-index: 0; background: linear-gradient(180deg, #15181473 0%, #1518141c 36%, #15181412 58%, #151814cc 100%); pointer-events: none; }
 .wordmark { font-family: "Climate Crisis", "Arial Black", sans-serif; font-size: 19vw; font-weight: 400; line-height: .8; letter-spacing: -.008em; user-select: none; white-space: nowrap; text-align: center; }
-.hero-wordmark { position: absolute; z-index: 1; inset: clamp(16px, 3.8vw, 72px) 0 auto; font-size: min(18.9vw, 36svh); transform: translateY(var(--wordmark-offset, 0px)); pointer-events: none; }
+.hero-wordmark { position: absolute; z-index: 1; inset: clamp(16px, 3.8vw, 72px) 0 auto; margin-inline: auto; width: calc(100% - clamp(12px, 1.35vw, 22px)); height: auto; max-height: 30svh; object-fit: contain; object-position: center top; transform: translateY(var(--wordmark-offset, 0px)); pointer-events: none; }
 .hero-content { position: absolute; z-index: 2; bottom: 12.8%; inset-inline: 16px; text-align: center; }
 .hero-content .actions { justify-content: center; margin-top: 22px; }
 .label { display: inline-block; font-size: 14px; padding: 6px 12px; line-height: 1.15; font-weight: 500; text-transform: uppercase; border: 1px solid #2b2b2b26; color: var(--muted); border-radius: 100px; letter-spacing: -.01em; }
@@ -325,7 +325,7 @@ summary::marker { color: #595955; }
   .footer-contact { grid-column: 1 / -1; }
 }
 @media (max-height: 560px) {
-  .hero-wordmark { top: clamp(12px, 3.6svh, 24px); font-size: min(18.9vw, 27svh); }
+  .hero-wordmark { top: clamp(12px, 3.6svh, 24px); max-height: 22svh; }
   .hero-content { bottom: clamp(52px, 13svh, 82px); }
   .hero-content h1 { font-size: clamp(29px, 7.8svh, 43px); }
   .hero-label { margin-bottom: 6px; }
