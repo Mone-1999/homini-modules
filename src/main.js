@@ -32,15 +32,7 @@ document.querySelectorAll("[data-marquee]").forEach((marquee) => {
   const duplicate = track.firstElementChild.cloneNode(true);
   duplicate.setAttribute("aria-hidden", "true");
   track.append(duplicate);
-
-  const button = marquee.querySelector(".marquee-toggle");
   marquee.classList.add("is-moving");
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    const paused = marquee.classList.toggle("is-paused");
-    const action = paused ? "Продолжить" : "Приостановить";
-    button.setAttribute("aria-label", action + " " + marquee.dataset.marquee);
-  });
 });
 
 const wordmark = document.querySelector(".hero-wordmark");
