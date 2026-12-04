@@ -1,5 +1,5 @@
-const videoPath = "./public/homini/assembly.mp4";
-const posterPath = "./public/homini/assembly-cover.jpg";
+const videoPath = "./public/homini/assembly-homini.mp4";
+const posterPath = "./public/homini/assembly-homini-cover.jpg";
 
 export const assemblyButton = `
   <button class="assembly-trigger" id="assembly-video-open" type="button"
@@ -8,7 +8,7 @@ export const assemblyButton = `
       stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
       <path d="M8 5.5v13L19 12 8 5.5Z"/>
     </svg>
-    Смотреть сборку <span>· 10 сек</span>
+    Смотреть сборку
   </button>
 `;
 
@@ -17,7 +17,7 @@ export const assemblyDialog = `
     <div class="assembly-player-header">
       <div>
         <h2 id="assembly-player-title">Сборка каркаса</h2>
-        <p>3D-визуализация · 10 секунд</p>
+        <p>3D-визуализация</p>
       </div>
       <button class="assembly-close" type="button" aria-label="Закрыть видео" autofocus>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"

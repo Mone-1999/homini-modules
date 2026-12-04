@@ -1,4 +1,4 @@
-import { assemblyButton, assemblyDialog, bindAssemblyVideo } from "./assembly-video.js";
+import { assemblyButton, assemblyDialog, bindAssemblyVideo } from "./assembly-video.js?v=10";
 import { contactEmail } from "./config.js";
 import { bindValidation } from "./validation.js";
 
