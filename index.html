@@ -9,10 +9,10 @@
   <meta property="og:description" content="Четыре модели на одном каркасе. Комплект для самостоятельной сборки с доставкой по России.">
   <meta property="og:type" content="website">
   <link rel="icon" href="./public/homini/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/style.css?v=2">
   <link rel="stylesheet" href="./src/assembly-video.css">
   <title>HÖMINI — соберите дачу по-своему</title>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -20,11 +20,13 @@
     <div class="shell header-layout">
       <a class="brand" href="#start" aria-label="HÖMINI, на главную"><img src="./public/homini/logo.svg" width="136" height="32" alt=""></a>
       <nav class="desktop-nav" aria-label="Основное меню">
-        <a href="#start">Старт</a><a href="#idea">Идея</a><a href="#models">Модули</a><a href="#materials">Узлы</a><a href="#guide">Гид</a><a href="#contact">Связь</a>
+        <a href="#models">Модели</a>
+        <a href="#materials">Что в комплекте</a>
+        <a href="#assembly">Сборка</a>
+        <a href="#delivery">Доставка</a>
       </nav>
       <div class="header-actions">
-        <a class="button button-muted" href="#models">Модели</a>
-        <a class="button button-dark" href="#contact">Обсудить проект</a>
+        <a class="button button-dark" href="#contact">Рассчитать комплект</a>
       </div>
       <button class="menu-button" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="mobile-menu">
         <span></span><span></span>
@@ -38,9 +40,12 @@
       <button class="close-menu" type="button" aria-label="Закрыть меню">×</button>
     </div>
     <nav aria-label="Мобильное меню">
-      <a href="#start">Старт</a><a href="#idea">Идея</a><a href="#models">Модули</a><a href="#materials">Узлы</a><a href="#guide">Гид</a><a href="#contact">Связь</a>
+      <a href="#models">Модели</a>
+      <a href="#materials">Что в комплекте</a>
+      <a href="#assembly">Сборка</a>
+      <a href="#delivery">Доставка</a>
     </nav>
-    <a class="button button-dark" href="#contact">Обсудить проект</a>
+    <a class="button button-dark" href="#contact">Рассчитать комплект</a>
   </dialog>
 
   <main id="main">
@@ -61,12 +66,22 @@
       <div class="hero-film" data-assembly-button></div>
     </section>
 
-    <div class="shell coating-strip" aria-label="Бренды покрытий">
-      <img src="./public/homini/logo-finncolor-gray.svg" alt="Finncolor">
-      <img src="./public/homini/logo-teknos-gray.svg" alt="Teknos">
-      <img src="./public/homini/logo-tikkurila-gray.svg" alt="Tikkurila">
-      <img src="./public/homini/logo-finncolor-gray.svg" alt="" aria-hidden="true">
-      <img src="./public/homini/logo-teknos-gray.svg" alt="" aria-hidden="true">
+    <div class="shell coating-strip marquee" data-marquee="ленту логотипов" role="group" aria-label="Бренды покрытий">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <img src="./public/homini/logo-finncolor-gray.svg" alt="Finncolor">
+            <img src="./public/homini/logo-teknos-gray.svg" alt="Teknos">
+            <img src="./public/homini/logo-tikkurila-gray.svg" alt="Tikkurila">
+            <img src="./public/homini/logo-finncolor-gray.svg" alt="">
+            <img src="./public/homini/logo-teknos-gray.svg" alt="">
+            <img src="./public/homini/logo-tikkurila-gray.svg" alt="">
+          </div>
+        </div>
+      </div>
+      <button class="marquee-toggle" type="button" aria-label="Приостановить ленту логотипов" hidden>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
 
     <section id="idea" class="shell idea">
@@ -76,11 +91,18 @@
         <p><strong>40</strong><span>Тыс. ₽ · база</span></p>
         <p><strong>2,2</strong><span>М · сторона</span></p>
       </div>
-      <div class="garden-gallery" aria-label="Модули на участке" tabindex="0">
-        <figure><img src="./public/homini/garden-frame.webp" alt="Открытый деревянный каркас на участке" width="1080" height="675" loading="lazy"><figcaption>Базовый каркас на участке</figcaption></figure>
-        <figure><img src="./public/homini/garden-day.webp" alt="Двое отдыхают в беседке среди сосен" width="1080" height="675" loading="lazy"><figcaption>Беседка днём</figcaption></figure>
-        <figure><img src="./public/homini/garden-swing.webp" alt="Качели под деревянной крышей" width="1080" height="675" loading="lazy"><figcaption>Качели в саду</figcaption></figure>
-        <figure><img src="./public/homini/garden-night.webp" alt="Беседка с включённым светом в сумерках" width="1080" height="675" loading="lazy"><figcaption>Беседка вечером</figcaption></figure>
+      <div class="garden-gallery marquee" data-marquee="ленту фотографий" role="group" aria-label="Модули на участке">
+        <div class="marquee-window" tabindex="0">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <figure><img src="./public/homini/garden-frame.webp" alt="Открытый деревянный каркас на участке" width="1080" height="675" loading="lazy"><figcaption>Базовый каркас на участке</figcaption></figure>
+              <figure><img src="./public/homini/garden-day.webp" alt="Двое отдыхают в беседке среди сосен" width="1080" height="675" loading="lazy"><figcaption>Беседка днём</figcaption></figure>
+              <figure><img src="./public/homini/garden-swing.webp" alt="Качели под деревянной крышей" width="1080" height="675" loading="lazy"><figcaption>Качели в саду</figcaption></figure>
+              <figure><img src="./public/homini/garden-night.webp" alt="Беседка с включённым светом в сумерках" width="1080" height="675" loading="lazy"><figcaption>Беседка вечером</figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <button class="marquee-toggle" type="button" aria-label="Приостановить ленту фотографий" hidden><span aria-hidden="true"></span></button>
       </div>
     </section>
 
@@ -151,6 +173,10 @@
           <div class="material-copy"><span class="quote" aria-hidden="true">”</span><p>Клеёный брус 100 × 100 мм — основа каркаса. Выберите стены, пол, крышу и цвет по RAL, чтобы собрать конструкцию под свой участок.</p><span>Клеёный брус · 100 × 100 мм</span><img src="./public/homini/logo-white.svg" alt="HÖMINI" width="92" height="20"></div>
           <div class="material-detail"><img src="./public/homini/timber.webp" alt="Клеёный брус с видимыми слоями древесины" width="900" height="600" loading="lazy"><p><strong>100</strong> мм · сечение</p></div>
         </article>
+        <article class="material-card" id="steel-sheet">
+          <div class="material-copy"><span class="quote" aria-hidden="true">”</span><p>Стальные коннекторы толщиной 3 мм соединяют стойки и балки в единый каркас. Угловые узлы и крепёж поставляем вместе с брусом.</p><span>Стальные коннекторы</span><img src="./public/homini/logo-white.svg" alt="HÖMINI" width="92" height="20"></div>
+          <div class="material-detail"><img src="./public/homini/steel-sheet.webp" alt="Стальные листы для коннекторов HÖMINI" width="400" height="400" loading="lazy"><p><strong>3</strong> мм · толщина стали</p><p><strong>100</strong> мм · под брус</p></div>
+        </article>
       </div>
     </section>
 
@@ -162,7 +188,7 @@
         </div>
       </div>
       <div class="guide-grid">
-        <article>
+        <article id="assembly">
           <figure class="guide-photo"><img src="./public/homini/assembly-photo.webp" alt="Сборка каркаса HÖMINI на участке" width="1080" height="720" loading="lazy"><img class="photo-brand" src="./public/homini/logo-white.svg" alt=""><figcaption>Крепёж в комплекте</figcaption></figure>
           <p class="guide-tag">Комплект <span>Сборка</span></p>
           <h3>Соберите модуль<br>своими руками</h3>
@@ -208,7 +234,7 @@
       <div class="footer-brand"><a href="#start" aria-label="HÖMINI, на главную"><img src="./public/homini/logo-white.svg" width="92" height="20" alt=""></a><p>HÖMINI<br>Для дачи</p><a href="#delivery">Доставка<br>по России</a></div>
       <div><h2>Меню</h2><a href="#start">Старт</a><a href="#idea">Идея</a><a href="#contact">Связь</a><a href="#guide">Гид</a></div>
       <div><h2>Варианты</h2><a href="#base">Каркас</a><a href="#gazebo">Беседка</a><a href="#grill">Гриль</a><a href="#swing">Качели</a><a href="#guide">Сборка</a></div>
-      <div><h2>О модуле</h2><a href="#materials" data-material="1">Брус</a><a href="#materials" data-material="0">Сталь</a><a href="#materials" data-material="0">Крепёж</a><a href="#color">RAL</a></div>
+      <div><h2>О модуле</h2><a href="#materials" data-material="1">Брус</a><a href="#materials" data-material="2">Сталь</a><a href="#materials" data-material="0">Крепёж</a><a href="#color">RAL</a></div>
       <div class="footer-contact"><h2>Связаться с нами</h2><a data-contact-email></a><p>Комплектация, цвета и доставка.</p></div>
     </div>
     <div class="wordmark footer-wordmark" aria-hidden="true">HOMINI</div>

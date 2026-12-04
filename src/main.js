@@ -7,6 +7,42 @@ document.querySelector("[data-assembly-dialog]").innerHTML = assemblyDialog;
 bindAssemblyVideo();
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+if ("IntersectionObserver" in window && "animate" in Element.prototype) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reduceMotion.matches) continue;
+
+      target.animate(
+        [{ opacity: 0.15, transform: "translateY(18px)", filter: "blur(4px)" }, { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" }],
+        { duration: 640, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+    }
+  }, { threshold: 0.18 });
+
+  document.querySelectorAll("main :is(h1, h2, h3), footer h2").forEach((heading) => {
+    observer.observe(heading);
+  });
+}
+
+document.querySelectorAll("[data-marquee]").forEach((marquee) => {
+  const track = marquee.querySelector(".marquee-track");
+  const duplicate = track.firstElementChild.cloneNode(true);
+  duplicate.setAttribute("aria-hidden", "true");
+  track.append(duplicate);
+
+  const button = marquee.querySelector(".marquee-toggle");
+  marquee.classList.add("is-moving");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const paused = marquee.classList.toggle("is-paused");
+    const action = paused ? "Продолжить" : "Приостановить";
+    button.setAttribute("aria-label", action + " " + marquee.dataset.marquee);
+  });
+});
+
 const wordmark = document.querySelector(".hero-wordmark");
 let scrollFrame;
 
@@ -106,17 +142,26 @@ function updateMaterialControls() {
   next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
 }
 
-function goToMaterial(index) {
-  const offset = cards[index].offsetLeft - cards[0].offsetLeft;
-  track.scrollTo({ left: offset, behavior: reduceMotion.matches ? "instant" : "smooth" });
+function materialOffset(card) {
+  return Math.min(card.offsetLeft - cards[0].offsetLeft, track.scrollWidth - track.clientWidth);
+}
+
+function goToMaterial(card) {
+  track.scrollTo({ left: materialOffset(card), behavior: reduceMotion.matches ? "instant" : "smooth" });
+}
+
+function stepMaterial(direction) {
+  const orderedCards = direction > 0 ? cards : [...cards].reverse();
+  const target = orderedCards.find((card) => direction * (materialOffset(card) - track.scrollLeft) > 2);
+  if (target) goToMaterial(target);
 }
 
 track.addEventListener("scroll", updateMaterialControls, { passive: true });
 window.addEventListener("resize", updateMaterialControls, { passive: true });
-prev.addEventListener("click", () => goToMaterial(0));
-next.addEventListener("click", () => goToMaterial(cards.length - 1));
+prev.addEventListener("click", () => stepMaterial(-1));
+next.addEventListener("click", () => stepMaterial(1));
 document.querySelectorAll("[data-material]").forEach((link) => {
-  link.addEventListener("click", () => goToMaterial(Number(link.dataset.material)));
+  link.addEventListener("click", () => goToMaterial(cards[Number(link.dataset.material)]));
 });
 updateMaterialControls();
 
