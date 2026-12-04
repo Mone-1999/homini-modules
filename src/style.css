@@ -209,7 +209,7 @@ summary::marker { color: #595955; }
 .material-copy span:not(.quote) { text-transform: uppercase; color: #b8b8b8; font-size: 13px; }
 .material-copy img { object-fit: contain; margin-top: clamp(15px, 3vw, 60px); }
 .material-detail img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: white; border-radius: 8px; margin-bottom: 20%; }
-#fasteners .material-detail img { display: block; width: 50%; margin: 0 auto; }
+#fasteners .material-detail img { padding: 25%; }
 .material-detail p { color: #bfbfbf; display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 8px; }
 .material-detail strong { color: var(--paper); font-size: clamp(18px, 1.67vw, 32px); line-height: 1.1; }
 
